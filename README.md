@@ -10,14 +10,15 @@ Não inclui o Banco de Ração.
 ## Passo a passo
 1. **Criar o banco:** abra o arquivo `criar_banco.sql` no SSMS (ou Azure Data Studio) e execute tudo.
    Pelo terminal: `sqlcmd -S localhost -U sa -P SuaSenha -C -i criar_banco.sql`
-2. **Configurar:** copie `.env.example` para `.env` e coloque a senha do seu SQL Server em `DB_PASSWORD` (se a senha tiver `#`, coloque entre aspas).
+2. **Configurar:** copie `.env.example` para `.env` e coloque a senha do seu SQL Server em `DB_PASSWORD` (se a senha tiver `#`, coloque entre aspas)
    (se o servidor for `localhost\SQLEXPRESS`, use `DB_SERVER=localhost\SQLEXPRESS`).
 3. **Instalar:** `npm install`
-4. **Subir a API** (terminal 1): `npm run server` → http://localhost:3010
-5. **Subir o site** (terminal 2): `npm run dev` → http://localhost:3000/Admin
+4. **Subir a API** (terminal 1): `npm run server`  → http://localhost:3010
+5. **Subir o site** (terminal 2): `npm run dev`  → http://localhost:3000/Admin
 
 ## Testar só a API
-Abra o arquivo `teste.http` no VS Code com a extensão **REST Client** e clique em "Send Request" em cada `###` (listar, INSERT, buscar, alterar, excluir).
+Abra o arquivo `teste.http` no VS Code com a extensão **REST Client** e clique em "Send Request"
+em cada `###` (listar, `INSERT`, buscar, alterar, excluir).
 
 ## Estrutura
 - `app/Admin` - telas do Admin (Next.js)
@@ -29,8 +30,5 @@ Abra o arquivo `teste.http` no VS Code com a extensão **REST Client** e clique 
 - Aplicação: https://bem-estar-animal-votorantim.vercel.app
 - API pública: https://bem-estar-animal-api.vercel.app
 - Swagger: https://bem-estar-animal-api.vercel.app/docs
-- Repositório: https://github.com/Eduardo-Taveira/Cadastro-de-Animal
 
 Esta cópia é a versão local do cadastro; os links hospedados não foram alterados.
-
-**Status da publicação:** documentação inicial publicada; código-fonte do pacote local ainda pendente de envio.

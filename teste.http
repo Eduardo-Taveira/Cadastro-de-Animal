@@ -1,0 +1,102 @@
+# Testes da API de cadastro de animais.
+# Use com a extensão "REST Client" do VS Code (clique em "Send Request" acima de cada ###).
+# Antes: suba a API com "npm run server" (porta 3010).
+
+@servidor = http://localhost:3010
+
+### LISTAR animais (GET)
+GET {{servidor}}/animais
+
+### INSERT - cadastrar animal (POST /INSERT, igual ao formulário: multipart/form-data)
+POST {{servidor}}/INSERT
+Content-Type: multipart/form-data; boundary=limite
+
+--limite
+Content-Disposition: form-data; name="nome"
+
+Animal Teste
+--limite
+Content-Disposition: form-data; name="rg"
+
+TST-0001
+--limite
+Content-Disposition: form-data; name="tipo"
+
+cao
+--limite
+Content-Disposition: form-data; name="porte"
+
+medio
+--limite
+Content-Disposition: form-data; name="raca"
+
+Sem raça definida
+--limite
+Content-Disposition: form-data; name="faixaIdade"
+
+adulto
+--limite
+Content-Disposition: form-data; name="idade"
+
+3 anos
+--limite
+Content-Disposition: form-data; name="sexo"
+
+F
+--limite
+Content-Disposition: form-data; name="status"
+
+disponivel
+--limite
+Content-Disposition: form-data; name="fotoPrincipal"
+
+0
+--limite--
+
+### BUSCAR um animal pelo id (troque o 1 pelo id devolvido no INSERT)
+GET {{servidor}}/animais/1
+
+### ALTERAR animal (PUT) - troque o id
+PUT {{servidor}}/animais/1
+Content-Type: multipart/form-data; boundary=limite
+
+--limite
+Content-Disposition: form-data; name="nome"
+
+Animal Teste Alterado
+--limite
+Content-Disposition: form-data; name="rg"
+
+TST-0001
+--limite
+Content-Disposition: form-data; name="tipo"
+
+cao
+--limite
+Content-Disposition: form-data; name="porte"
+
+medio
+--limite
+Content-Disposition: form-data; name="raca"
+
+Sem raça definida
+--limite
+Content-Disposition: form-data; name="faixaIdade"
+
+adulto
+--limite
+Content-Disposition: form-data; name="idade"
+
+4 anos
+--limite
+Content-Disposition: form-data; name="sexo"
+
+F
+--limite
+Content-Disposition: form-data; name="status"
+
+disponivel
+--limite--
+
+### EXCLUIR animal (DELETE) - troque o id
+DELETE {{servidor}}/animais/1
